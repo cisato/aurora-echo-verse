@@ -28,6 +28,7 @@ export type Database = {
           tier: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -66,6 +67,7 @@ export type Database = {
           tokens_used: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           api_key_id: string
           created_at?: string
@@ -106,6 +108,7 @@ export type Database = {
           suggestion: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged?: boolean | null
           created_at?: string
@@ -138,11 +141,12 @@ export type Database = {
           external_id: string
           id: string
           last_message_at: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           platform: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id?: string | null
           created_at?: string
@@ -150,7 +154,7 @@ export type Database = {
           external_id: string
           id?: string
           last_message_at?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           platform: string
           updated_at?: string
           user_id: string
@@ -162,7 +166,7 @@ export type Database = {
           external_id?: string
           id?: string
           last_message_at?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           platform?: string
           updated_at?: string
           user_id?: string
@@ -187,6 +191,7 @@ export type Database = {
           platform: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           consumed_at?: string | null
@@ -221,6 +226,7 @@ export type Database = {
           unresolved_threads: string[] | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id?: string | null
           created_at?: string | null
@@ -257,6 +263,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -283,6 +290,7 @@ export type Database = {
           risk_level: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detected_in?: string | null
@@ -315,6 +323,7 @@ export type Database = {
           trigger_pattern: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           context?: string | null
           conversation_id?: string | null
@@ -350,6 +359,7 @@ export type Database = {
           score: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           delta?: number | null
@@ -382,6 +392,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -422,6 +433,7 @@ export type Database = {
           user_id: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           changed?: boolean
           content_hash?: string | null
@@ -466,6 +478,7 @@ export type Database = {
           tier: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_kobo: number
           created_at?: string
@@ -501,6 +514,7 @@ export type Database = {
           topic_key: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -536,6 +550,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -574,6 +589,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           country?: string | null
@@ -608,6 +624,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           created_at?: string
@@ -644,6 +661,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_enabled?: boolean
@@ -691,6 +709,7 @@ export type Database = {
           summary: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accomplishments?: string[] | null
           created_at?: string
@@ -735,6 +754,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           body: string
@@ -780,6 +800,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_kobo?: number | null
           cancel_at_period_end?: boolean
@@ -819,6 +840,7 @@ export type Database = {
           created_at: string
           update_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           update_id: number
@@ -844,6 +866,7 @@ export type Database = {
           tool: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bytes?: number | null
           created_at?: string
@@ -892,6 +915,7 @@ export type Database = {
           user_id: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           confidence?: number | null
@@ -935,6 +959,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -969,6 +994,7 @@ export type Database = {
           voice_enabled: boolean | null
           web_search_enabled: boolean | null
         }
+        ComputedFields: never
         Insert: {
           active_persona?: string | null
           companion_mode?: string | null
@@ -1018,6 +1044,7 @@ export type Database = {
           url: string
           url_hash: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           content_type?: string | null
@@ -1054,6 +1081,7 @@ export type Database = {
           user_id: string
           watch_text: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           failure_count?: number
@@ -1095,7 +1123,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_metrics: { Args: never; Returns: Json }
+      admin_metrics: { Args: Record<PropertyKey, never>; Returns: Json }
       get_user_tier: { Args: { _user_id: string }; Returns: string }
       has_role: {
         Args: {
@@ -1129,7 +1157,10 @@ export type Database = {
         Args: { _from: string; _to: string }
         Returns: undefined
       }
-      purge_web_intelligence: { Args: never; Returns: undefined }
+      purge_web_intelligence: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       user_id_by_email: { Args: { _email: string }; Returns: string }
     }
     Enums: {
