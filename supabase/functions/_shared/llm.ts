@@ -29,8 +29,67 @@ const FIRST_TOKEN_TIMEOUT_MS = 15_000;
 
 export interface ChatOpts { messages: Any[]; temperature?: number; onDelta?: (t: string) => void }
 export interface ChatResult { text: string; provider: string | null; model: string | null; errors: string[] }
+export interface CompletionOpts {
+  messages: Any[];
+  temperature?: number;
+  tools?: Any[];
+  tool_choice?: string | Any;
+}
+export interface CompletionResult {
+  message: Any | null;
+  provider: string | null;
+  model: string | null;
+  errors: string[];
+}
 
 export function anyProviderConfigured(): boolean { return providers().some((p) => !!p.key); }
+
+/** Non-streaming provider call for classifiers, extraction, and tool selection. */
+export async function completeWithFallback(opts: CompletionOpts): Promise<CompletionResult> {
+  const errors: string[] = [];
+  for (const p of providers()) {
+    if (!p.key) { errors.push(`${p.name}: no key`); continue; }
+    for (const model of p.models) {
+      const id = `${p.name}/${model}`;
+      if ((cooldown.get(id) ?? 0) > Date.now()) { errors.push(`${id}: cooling down`); continue; }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), FIRST_TOKEN_TIMEOUT_MS);
+      try {
+        const res = await fetch(p.url, {
+          method: "POST",
+          signal: ctrl.signal,
+          headers: { Authorization: `Bearer ${p.key}`, "Content-Type": "application/json", ...(p.headers ?? {}) },
+          body: JSON.stringify({
+            model,
+            messages: opts.messages,
+            stream: false,
+            ...(opts.temperature != null ? { temperature: opts.temperature } : {}),
+            ...(opts.tools ? { tools: opts.tools, tool_choice: opts.tool_choice ?? "auto" } : {}),
+          }),
+        });
+        if (!res.ok) {
+          errors.push(`${id}: HTTP ${res.status}`);
+          if (res.status === 429 || res.status >= 500) cooldown.set(id, Date.now() + COOLDOWN_MS);
+          if (res.status === 401 || res.status === 402 || res.status === 403) break;
+          continue;
+        }
+        const body = await res.json().catch(() => null);
+        const message = body?.choices?.[0]?.message ?? null;
+        if (message && (String(message.content ?? "").trim() || Array.isArray(message.tool_calls))) {
+          return { message, provider: p.name, model, errors };
+        }
+        errors.push(`${id}: empty completion`);
+      } catch (e) {
+        errors.push(`${id}: ${e instanceof Error ? e.name : "request failed"}`);
+        cooldown.set(id, Date.now() + COOLDOWN_MS);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  }
+  console.error("all completion providers failed:", errors.join(" | "));
+  return { message: null, provider: null, model: null, errors };
+}
 
 export async function chatWithFallback({ messages, temperature, onDelta }: ChatOpts): Promise<ChatResult> {
   const errors: string[] = [];
